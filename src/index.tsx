@@ -26,3 +26,22 @@ export {
   AssetTicker,
   NetworkType,
 } from './services/wdk-service/types';
+
+// Export OpenCryptoPay
+export {
+  useOcp,
+  default as OcpContext,
+  OcpProvider,
+} from './contexts/ocp-context';
+export { OcpService, OcpError, ocpService } from './services/ocp';
+export type {
+  OcpPaymentDetails,
+  OcpTransactionDetails,
+  OcpTransferMethod,
+  OcpTransferAsset,
+  OcpRecipient,
+  OcpQuote,
+  OcpSubmitResult,
+  OcpDetection,
+  OcpStatus,
+} from './services/ocp/types';

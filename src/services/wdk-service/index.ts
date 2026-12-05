@@ -1,3 +1,17 @@
+// Copyright 2024 Tether Operations Limited
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
 import { HRPC as WdkManager } from '@tetherto/pear-wrk-wdk';
 // @ts-expect-error - bundle file doesn't have type definitions
 import wdkWorkletBundle from './wdk-worklet.mobile.bundle.js';
@@ -39,7 +53,7 @@ export const SMART_CONTRACT_BALANCE_ADDRESSES = {
 
 const toNetwork = (n: NetworkType): string => {
   switch (n) {
-    case NetworkType.SEGWIT:
+    case NetworkType.BITCOIN:
       return 'bitcoin';
     case NetworkType.ETHEREUM:
       return 'ethereum';
@@ -354,7 +368,7 @@ class WDKService {
       throw new Error('WDK Manager not initialized');
     }
 
-    if (network === NetworkType.SEGWIT) {
+    if (network === NetworkType.BITCOIN) {
       return await this.wdkManager.getAddress({
         network: toNetwork(network),
         accountIndex: index,
@@ -419,7 +433,7 @@ class WDKService {
     asset: AssetTicker
   ) {
     try {
-      if (network === NetworkType.SEGWIT) {
+      if (network === NetworkType.BITCOIN) {
         const value = new Decimal(amount)
           .mul(this.getDenominationValue(AssetTicker.BTC))
           .toNumber();
@@ -504,7 +518,7 @@ class WDKService {
       );
     }
 
-    if (network === NetworkType.SEGWIT) {
+    if (network === NetworkType.BITCOIN) {
       const sendParams = {
         to: recipientAddress,
         value: new Decimal(amount)
